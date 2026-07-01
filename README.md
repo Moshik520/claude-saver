@@ -55,10 +55,15 @@ deterministic narrative.
 ```bash
 python -m venv .venv && . .venv/Scripts/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[llm,api,dev]"
+cp .env.example .env                                # then add your ANTHROPIC_API_KEY (optional)
 ```
 
 `llm` adds the Anthropic SDK (for the coaching narrative), `api` adds FastAPI/uvicorn,
 `dev` adds pytest. The core CLI works without any extras.
+
+Set `ANTHROPIC_API_KEY` (in `.env` or your shell) to get an LLM-written coaching note;
+without it, ClaudeSaver falls back to a fully deterministic narrative. See
+[`.env.example`](.env.example) for the supported variables.
 
 ## Usage
 
@@ -66,12 +71,14 @@ pip install -e ".[llm,api,dev]"
 
 ```bash
 claude-saver report --month 2026-06 --out ./reports          # one month
+claude-saver report --from 2026-07-01 --to 2026-07-25        # a date range
 claude-saver report --out ./reports                          # all time
+claude-saver report --lang en                                # report in English (default: he)
 claude-saver report --no-llm                                 # skip the LLM narrative
 ```
 
-Writes `claude-saver-<user>-<month>.{html,md,json}`. Set `ANTHROPIC_API_KEY` for an
-LLM-written coaching note.
+Writes `claude-saver-<user>-<scope>.{html,md,json}`. Reports render in Hebrew or English
+(`--lang he|en`); the dashboard has a matching in-app language toggle.
 
 ### Dashboard (FastAPI + React)
 
@@ -104,3 +111,7 @@ TailwindCSS + Recharts · pytest.
 ```bash
 pytest          # run the test suite
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
